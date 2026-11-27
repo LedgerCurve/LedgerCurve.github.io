@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Side Hustle Tax Calculator 2026/27 — Income Tax, Class 4 NI &amp; £1,000 Trading Allowance | Ledger &amp; Curve</title>
+<meta name="description" content="Free UK side hustle tax calculator for 2026/27. Enter your salary and side income to see the extra income tax and Class 4 National Insurance, whether the £1,000 trading allowance beats your expenses, and how much to set aside.">
+<link rel="canonical" href="https://ledgercurve.github.io/uk-side-hustle-tax-calculator/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Side Hustle Tax Calculator 2026/27","url":"https://ledgercurve.github.io/uk-side-hustle-tax-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free calculator estimating extra income tax and Class 4 National Insurance on UK side income for 2026/27, stacked on top of a salary."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need to declare side hustle income to HMRC?","acceptedAnswer":{"@type":"Answer","text":"If your gross trading income is over £1,000 in the tax year, you generally need to register for Self Assessment and declare it. At £1,000 or less, the trading allowance usually means it is tax-free and you do not need to report it."}},
+{"@type":"Question","name":"What is the £1,000 trading allowance?","acceptedAnswer":{"@type":"Answer","text":"A tax-free allowance of up to £1,000 a year for trading income. You can deduct it instead of your actual expenses — whichever is bigger — but not both."}},
+{"@type":"Question","name":"What tax rate will I pay on side income?","acceptedAnswer":{"@type":"Answer","text":"Side income is added on top of your salary, so it is taxed at your marginal rate: 20%, 40% or 45% in England, Wales and Northern Ireland, plus Class 4 National Insurance on self-employed profits above £12,570 (6%, then 2% above £50,270)."}},
+{"@type":"Question","name":"When is the 2026/27 Self Assessment deadline?","acceptedAnswer":{"@type":"Answer","text":"Register by 5 October 2027 if it is your first year; file online and pay by 31 January 2028."}}]}</script>
+</head>
+<body>
+<header><a href="/">Ledger &amp; Curve</a><nav><a href="/ifta-calculator/">IFTA calculator</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a></nav></header>
+<main>
+<h1>UK Side Hustle Tax Calculator 2026/27</h1>
+<p class="lead">For employees in England, Wales and Northern Ireland with side income (freelancing, online selling, gig work). Enter your salary and your side income: the calculator estimates the extra income tax and Class 4 National Insurance on the side income, picks the better of the £1,000 trading allowance or your actual expenses, and tells you what share of every payment to set aside. Free, nothing is stored.</p>
+
+<div class="card">
+<label for="s">Salary from your job (£ per year, before tax)</label><input id="s" type="number" min="0" step="100" placeholder="e.g. 40000">
+<label for="i">Side hustle income (£, gross, this tax year)</label><input id="i" type="number" min="0" step="10" placeholder="e.g. 5000">
+<label for="e">Side hustle expenses (£)</label><input id="e" type="number" min="0" step="10" placeholder="e.g. 500">
+<button onclick="calc()">Calculate</button>
+<div id="out" style="margin-top:16px"></div>
+</div>
+
+<div class="cta">Want to log income, expenses and mileage all year and watch this estimate update — including dividends and the £100k allowance taper? Get the <a href="https://ledgercurve.gumroad.com/l/uk-side-hustle-tax-tracker">UK Side Hustle Tax Tracker 2026/27</a> spreadsheet (Excel / Google Sheets / Numbers, £9.99).</div>
+
+<h2>2026/27 rates used</h2>
+<ul>
+<li>Personal allowance £12,570, reduced by £1 for every £2 of income over £100,000</li>
+<li>Basic rate 20% on the first £37,700 of taxable income; higher rate 40%; additional rate 45% above £125,140</li>
+<li>Class 4 National Insurance on self-employed profits: 6% between £12,570 and £50,270, 2% above</li>
+<li>Trading allowance £1,000</li>
+<li>Making Tax Digital for Income Tax applies from April 2026 if gross self-employment and property income is over £50,000 (falling to £30,000 from April 2027)</li>
+</ul>
+
+<h2>FAQ</h2>
+<h3>Do I need to declare side hustle income to HMRC?</h3>
+<p>If your gross trading income is over £1,000 in the tax year, you generally need to register for Self Assessment and declare it. At £1,000 or less, the trading allowance usually means it is tax-free and you do not need to report it.</p>
+<h3>What is the £1,000 trading allowance?</h3>
+<p>A tax-free allowance of up to £1,000 a year for trading income. You can deduct it instead of your actual expenses — whichever is bigger — but not both. The calculator picks the better one automatically.</p>
+<h3>What tax rate will I pay on side income?</h3>
+<p>Side income is added on top of your salary, so it is taxed at your marginal rate: 20%, 40% or 45%, plus Class 4 National Insurance on self-employed profits above £12,570 (6%, then 2% above £50,270).</p>
+<h3>When is the 2026/27 Self Assessment deadline?</h3>
+<p>Register by 5 October 2027 if it is your first year; file online and pay by 31 January 2028.</p>
+
+<p class="note"><em>Estimate only — not tax, legal or financial advice. Does not cover Scottish income tax, student loans, pension relief, dividends, savings interest, the High Income Child Benefit Charge, losses or rental income. Check GOV.UK before filing.</em></p>
+</main>
+<footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
+<script>
+function it(x){const pa=Math.max(0,12570-Math.max(0,(x-100000)/2));const t=Math.max(0,x-pa);return .2*Math.min(t,37700)+.4*Math.max(0,Math.min(t,125140)-37700)+.45*Math.max(0,t-125140)}
+const f=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function calc(){const S=+document.getElementById('s').value||0,I=+document.getElementById('i').value||0,E=+document.getElementById('e').value||0;
+const allow=Math.min(1000,I),useAllow=allow>E,ded=Math.max(E,allow),P=Math.max(0,I-ded);
+const tax=it(S+P)-it(S),c4=.06*Math.max(0,Math.min(P,50270)-12570)+.02*Math.max(0,P-50270),tot=tax+c4;
+const flags=[];if(I>1000)flags.push('Your gross side income is over £1,000 — you will generally need to register for Self Assessment.');else flags.push('Gross side income of £1,000 or less is usually covered by the trading allowance — normally nothing to report.');
+if(I>50000)flags.push('Gross income over £50,000 — Making Tax Digital for Income Tax applies.');else if(I>30000)flags.push('Over £30,000 — Making Tax Digital for Income Tax will apply from April 2027.');
+document.getElementById('out').innerHTML=`<table><tr><td>Deduction used</td><td>${useAllow?'£1,000 trading allowance':'Actual expenses'} (${f(ded)})</td></tr><tr><td>Taxable side profit</td><td>${f(P)}</td></tr><tr><td>Extra income tax</td><td>${f(tax)}</td></tr><tr><td>Class 4 National Insurance</td><td>${f(c4)}</td></tr><tr><td><strong>Total to set aside</strong></td><td><strong>${f(tot)}</strong></td></tr></table><p class="result">Set aside about ${I?Math.round(tot/I*100):0}% of every side-hustle payment.</p><p>${flags.join('<br>')}</p>`}
+</script>
+</body>
+</html>
