@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFTA Fuel Tax Calculator 2026 (Free, by State) — 4Q 2026 Rates | Ledger &amp; Curve</title>
+<meta name="description" content="Free IFTA fuel tax calculator for owner-operators and small fleets. Enter miles and gallons by state to get taxable gallons, tax due or credit and your net IFTA amount using 4Q 2026 diesel rates.">
+<link rel="canonical" href="https://ledgercurve.github.io/ifta-calculator/">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IFTA Fuel Tax Calculator 2026","url":"https://ledgercurve.github.io/ifta-calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that estimates IFTA fuel tax due or credit by US state from miles driven and gallons purchased, using 4Q 2026 diesel rates."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is IFTA fuel tax calculated?","acceptedAnswer":{"@type":"Answer","text":"Divide total miles in all jurisdictions by total gallons to get fleet MPG. For each state, taxable gallons = miles in that state ÷ MPG. Tax due = taxable gallons × the state's rate (plus any surcharge). Credit = gallons bought in that state × the state's rate. Net = tax due − credit."}},
+{"@type":"Question","name":"Does IFTA apply to my truck?","acceptedAnswer":{"@type":"Answer","text":"IFTA generally applies to vehicles used in two or more member jurisdictions that have two axles and a gross vehicle weight over 26,000 lb, three or more axles, or are used in a combination over 26,000 lb."}},
+{"@type":"Question","name":"When are IFTA returns due?","acceptedAnswer":{"@type":"Answer","text":"Quarterly, by the last day of the month after each quarter ends: 30 April, 31 July, 31 October and 31 January."}},
+{"@type":"Question","name":"Which states charge an IFTA surcharge?","acceptedAnswer":{"@type":"Answer","text":"In the 4Q 2026 matrix used here, Kentucky and Virginia charge a surcharge on top of the diesel rate. The surcharge is charged on taxable gallons but is not credited for fuel bought in that state."}}]}</script>
+</head>
+<body>
+<header><a href="/">Ledger &amp; Curve</a><nav><a href="/ifta-calculator/">IFTA calculator</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a></nav></header>
+<main>
+<h1>IFTA Fuel Tax Calculator 2026 (free, by state)</h1>
+<p class="lead">Enter the miles you drove and the diesel gallons you bought in each state this quarter. The calculator works out your fleet MPG, taxable gallons, tax due or credit for every state and your net IFTA amount, using the 4Q 2026 IFTA diesel rate matrix. Free, no sign-up, nothing is stored.</p>
+
+<div class="card">
+<p class="note">Only fill in the states you drove in. Leave others blank. Rates are US dollars per gallon (diesel), 4Q 2026.</p>
+<div class="scroll"><table id="t"><thead><tr><th>State</th><th>Rate $/gal</th><th>Miles</th><th>Gallons bought</th><th>Taxable gal</th><th>Net $</th></tr></thead><tbody></tbody></table></div>
+<button onclick="calc()">Calculate IFTA</button>
+<div id="out" style="margin-top:16px"></div>
+</div>
+
+<div class="cta">Need to check <strong>weight-distance tax</strong> (Kentucky, New Mexico, New York, Oregon), <strong>state income-tax nexus</strong> and your <strong>UCR fee</strong> too? The <a href="https://ledgercurve.gumroad.com/l/multistate-trucking-tax-selfcheck">IFTA Fuel Tax Calculator Spreadsheet 2026</a> does all four in one Excel / Google Sheets workbook. Just need clean records? Get the <a href="https://ledgercurve.gumroad.com/l/free-ifta-mileage-fuel-log-template">free IFTA mileage &amp; fuel log template</a>.</div>
+
+<h2>How IFTA fuel tax is calculated</h2>
+<ol>
+<li><strong>Fleet MPG</strong> = total miles in all jurisdictions ÷ total gallons bought.</li>
+<li><strong>Taxable gallons</strong> in each state = miles in that state ÷ fleet MPG.</li>
+<li><strong>Tax due</strong> = taxable gallons × the state's rate, plus any surcharge (Kentucky and Virginia in 4Q 2026).</li>
+<li><strong>Credit</strong> = gallons bought in that state × the state's rate (surcharges are not credited).</li>
+<li><strong>Net</strong> = tax due − credit. A positive number is owed to that state; a negative number is a credit. Your base jurisdiction nets them on one return.</li>
+</ol>
+
+<h2>FAQ</h2>
+<h3>Does IFTA apply to my truck?</h3>
+<p>IFTA generally applies to vehicles used in two or more member jurisdictions (the 48 contiguous US states and 10 Canadian provinces) that have two axles and a gross vehicle weight over 26,000 lb, three or more axles, or are used in a combination over 26,000 lb.</p>
+<h3>When are IFTA returns due?</h3>
+<p>Quarterly, by the last day of the month after each quarter ends: 30 April, 31 July, 31 October and 31 January.</p>
+<h3>Which states charge an IFTA surcharge?</h3>
+<p>In the 4Q 2026 matrix used here, Kentucky and Virginia charge a surcharge on top of the diesel rate. The surcharge is charged on taxable gallons but is not credited for fuel bought in that state.</p>
+<h3>What about Oregon?</h3>
+<p>Oregon has historically charged a weight-mile tax instead of a diesel fuel tax, so its IFTA rate shows as 0 here. Oregon weight-mile tax is filed separately.</p>
+<h3>Does this cover Canadian provinces?</h3>
+<p>No — this free version covers the 48 contiguous US states only.</p>
+
+<h2>4Q 2026 IFTA diesel rates used</h2>
+<div class="scroll"><table><thead><tr><th>State</th><th>Rate ($/gal)</th></tr></thead><tbody>
+<tr><td>Alabama</td><td>0.3100</td></tr>
+<tr><td>Arizona</td><td>0.2600</td></tr>
+<tr><td>Arkansas</td><td>0.2850</td></tr>
+<tr><td>California</td><td>0.9790</td></tr>
+<tr><td>Colorado</td><td>0.3350</td></tr>
+<tr><td>Connecticut</td><td>0.4990</td></tr>
+<tr><td>Delaware</td><td>0.2200</td></tr>
+<tr><td>Florida</td><td>0.4097</td></tr>
+<tr><td>Georgia</td><td>0.3730</td></tr>
+<tr><td>Idaho</td><td>0.3200</td></tr>
+<tr><td>Illinois</td><td>0.7380</td></tr>
+<tr><td>Indiana</td><td>0.6300</td></tr>
+<tr><td>Iowa</td><td>0.3250</td></tr>
+<tr><td>Kansas</td><td>0.2600</td></tr>
+<tr><td>Kentucky</td><td>0.2200 + 0.105 surcharge</td></tr>
+<tr><td>Louisiana</td><td>0.2000</td></tr>
+<tr><td>Maine</td><td>0.3120</td></tr>
+<tr><td>Maryland</td><td>0.4745</td></tr>
+<tr><td>Massachusetts</td><td>0.2400</td></tr>
+<tr><td>Michigan</td><td>0.5240</td></tr>
+<tr><td>Minnesota</td><td>0.3260</td></tr>
+<tr><td>Mississippi</td><td>0.2400</td></tr>
+<tr><td>Missouri</td><td>0.2950</td></tr>
+<tr><td>Montana</td><td>0.2975</td></tr>
+<tr><td>Nebraska</td><td>0.3180</td></tr>
+<tr><td>Nevada</td><td>0.2700</td></tr>
+<tr><td>New Hampshire</td><td>0.2220</td></tr>
+<tr><td>New Jersey</td><td>0.5610</td></tr>
+<tr><td>New Mexico</td><td>0.2100</td></tr>
+<tr><td>New York</td><td>0.3805</td></tr>
+<tr><td>North Carolina</td><td>0.4100</td></tr>
+<tr><td>North Dakota</td><td>0.2300</td></tr>
+<tr><td>Ohio</td><td>0.4700</td></tr>
+<tr><td>Oklahoma</td><td>0.1900</td></tr>
+<tr><td>Oregon</td><td>0.0000</td></tr>
+<tr><td>Pennsylvania</td><td>0.7410</td></tr>
+<tr><td>Rhode Island</td><td>0.4000</td></tr>
+<tr><td>South Carolina</td><td>0.2800</td></tr>
+<tr><td>South Dakota</td><td>0.2800</td></tr>
+<tr><td>Tennessee</td><td>0.2700</td></tr>
+<tr><td>Texas</td><td>0.2000</td></tr>
+<tr><td>Utah</td><td>0.3790</td></tr>
+<tr><td>Vermont</td><td>0.3100</td></tr>
+<tr><td>Virginia</td><td>0.3360 + 0.143 surcharge</td></tr>
+<tr><td>Washington</td><td>0.5950</td></tr>
+<tr><td>West Virginia</td><td>0.3570</td></tr>
+<tr><td>Wisconsin</td><td>0.3290</td></tr>
+<tr><td>Wyoming</td><td>0.2400</td></tr>
+</tbody></table></div>
+<p class="note">Source: IFTA, Inc. 4Q 2026 tax rate matrix (posted November 2026; not final until 4 December 2026). Ohio's matrix shows a rate change from 4 October 2026 — check the matrix if you drove in Ohio. Rates change every quarter; verify at iftach.org before filing.</p>
+
+<p class="note"><em>This calculator gives an estimate for planning only. It is not tax, legal or accounting advice and does not file a return. Check your figures with your base jurisdiction and the official IFTA rate matrix before filing.</em></p>
+</main>
+<footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
+<script>
+const R={"Alabama": [0.31, 0], "Arizona": [0.26, 0], "Arkansas": [0.285, 0], "California": [0.979, 0], "Colorado": [0.335, 0], "Connecticut": [0.499, 0], "Delaware": [0.22, 0], "Florida": [0.4097, 0], "Georgia": [0.373, 0], "Idaho": [0.32, 0], "Illinois": [0.738, 0], "Indiana": [0.63, 0], "Iowa": [0.325, 0], "Kansas": [0.26, 0], "Kentucky": [0.22, 0.105], "Louisiana": [0.2, 0], "Maine": [0.312, 0], "Maryland": [0.4745, 0], "Massachusetts": [0.24, 0], "Michigan": [0.524, 0], "Minnesota": [0.326, 0], "Mississippi": [0.24, 0], "Missouri": [0.295, 0], "Montana": [0.2975, 0], "Nebraska": [0.318, 0], "Nevada": [0.27, 0], "New Hampshire": [0.222, 0], "New Jersey": [0.561, 0], "New Mexico": [0.21, 0], "New York": [0.3805, 0], "North Carolina": [0.41, 0], "North Dakota": [0.23, 0], "Ohio": [0.47, 0], "Oklahoma": [0.19, 0], "Oregon": [0, 0], "Pennsylvania": [0.741, 0], "Rhode Island": [0.4, 0], "South Carolina": [0.28, 0], "South Dakota": [0.28, 0], "Tennessee": [0.27, 0], "Texas": [0.2, 0], "Utah": [0.379, 0], "Vermont": [0.31, 0], "Virginia": [0.336, 0.143], "Washington": [0.595, 0], "West Virginia": [0.357, 0], "Wisconsin": [0.329, 0], "Wyoming": [0.24, 0]};
+const tb=document.querySelector('#t tbody');
+for(const s in R){const r=R[s];tb.insertAdjacentHTML('beforeend',`<tr><td>${s}</td><td>${r[0].toFixed(4)}${r[1]?' +'+r[1].toFixed(3):''}</td><td><input type="number" min="0" step="1" data-s="${s}" class="mi" style="max-width:110px"></td><td><input type="number" min="0" step="0.1" data-s="${s}" class="ga" style="max-width:110px"></td><td class="tg"></td><td class="nt"></td></tr>`)}
+function calc(){let M=0,G=0;const mi={},ga={};
+document.querySelectorAll('.mi').forEach(i=>{mi[i.dataset.s]=+i.value||0;M+=mi[i.dataset.s]});
+document.querySelectorAll('.ga').forEach(i=>{ga[i.dataset.s]=+i.value||0;G+=ga[i.dataset.s]});
+const o=document.getElementById('out');if(!M||!G){o.innerHTML='Enter miles and gallons for at least one state.';return}
+const mpg=M/G;let net=0;
+document.querySelectorAll('#t tbody tr').forEach(tr=>{const s=tr.children[0].innerText;const r=R[s];const tg=mi[s]/mpg;const n=tg*(r[0]+r[1])-ga[s]*r[0];
+tr.querySelector('.tg').innerText=(mi[s]||ga[s])?tg.toFixed(1):'';tr.querySelector('.nt').innerText=(mi[s]||ga[s])?n.toFixed(2):'';net+=n});
+o.innerHTML=`<div>Fleet MPG: <strong>${mpg.toFixed(2)}</strong> (${M.toLocaleString()} miles ÷ ${G.toLocaleString()} gallons)</div><div class="result">Net IFTA: ${net>=0?'$'+net.toFixed(2)+' owed':'$'+(-net).toFixed(2)+' credit'}</div>`}
+</script>
+</body>
+</html>
