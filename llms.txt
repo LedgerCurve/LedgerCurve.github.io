@@ -1,0 +1,18 @@
+# Ledger & Curve
+
+> Free browser-based tax and finance calculators, updated for 2026: IFTA fuel tax by state, UK side hustle tax 2026/27, US state corporate income tax (all 50 states + DC), and bond DV01 / duration / convexity. No sign-up; calculations run in the browser.
+
+## Calculators
+
+- [IFTA Fuel Tax Calculator 2026](https://ledgercurve.github.io/ifta-calculator/): miles and gallons by state -> fleet MPG, taxable gallons, tax due or credit per state and net IFTA amount, using 4Q 2026 diesel rates.
+- [UK Side Hustle Tax Calculator 2026/27](https://ledgercurve.github.io/uk-side-hustle-tax-calculator/): salary + side income -> extra income tax and Class 4 NI, £1,000 trading allowance vs expenses, % to set aside (England, Wales, NI).
+- [State Corporate Income Tax Calculator 2026](https://ledgercurve.github.io/state-corporate-tax-calculator/): federal 21% plus any state's 2026 brackets, combined effective rate, ranking of all 50 states + DC.
+- [Bond DV01, Duration & Convexity Calculator](https://ledgercurve.github.io/bond-dv01-duration-calculator/): price from yield, Macaulay and modified duration, DV01 per 100 and per position, convexity.
+
+## About
+
+- [About and methodology](https://ledgercurve.github.io/about/): sources (IFTA, Inc. rate matrix, HMRC/GOV.UK, state revenue departments), update schedule, limitations.
+
+## Spreadsheet versions
+
+- [Ledger & Curve store](https://ledgercurve.gumroad.com/): Excel / Google Sheets versions of each calculator.
