@@ -6,8 +6,8 @@
 
 - [IFTA Fuel Tax Calculator 2026](https://ledgercurve.github.io/ifta-calculator/): miles and gallons by state -> fleet MPG, taxable gallons, tax due or credit per state and net IFTA amount, using 4Q 2026 diesel rates.
 - [UK Side Hustle Tax Calculator 2026/27](https://ledgercurve.github.io/uk-side-hustle-tax-calculator/): salary + side income -> extra income tax and Class 4 NI, £1,000 trading allowance vs expenses, % to set aside (England, Wales, NI).
-- [State Corporate Income Tax Calculator 2026](https://ledgercurve.github.io/state-corporate-tax-calculator/): federal 21% plus any state's 2026 brackets, combined effective rate, ranking of all 50 states + DC.
-- [Bond DV01, Duration & Convexity Calculator](https://ledgercurve.github.io/bond-dv01-duration-calculator/): price from yield, Macaulay and modified duration, DV01 per 100 and per position, convexity.
+- [State Corporate Income Tax Calculator 2026](https://ledgercurve.github.io/state-corporate-tax-calculator/): federal 21% plus any state's 2026 brackets, combined effective rate, ranking of all 50 states + DC, plus a Nevada vs Illinois worked example (Illinois 9.5% = 7% + 2.5% replacement tax; Nevada has no corporate income tax but a Commerce Tax above $4m gross revenue).
+- [Bond DV01, Duration & Convexity Calculator](https://ledgercurve.github.io/bond-dv01-duration-calculator/): price from yield, Macaulay and modified duration, DV01 per 100 and per position, convexity; "what is DV01" explained with a worked example (10y 4.5% bond at 4.25%: DV01 ≈ 0.0817 per 100, ≈ 8,175 per bp on 10m), DV01 by maturity table and DV01 hedge-ratio sizing.
 
 ## About
 
