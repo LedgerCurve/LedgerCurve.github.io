@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bond DV01, Duration &amp; Convexity Calculator (Free) — Price from Yield | Ledger &amp; Curve</title>
-<meta name="description" content="Free bond calculator: enter coupon, yield and maturity to get price, Macaulay duration, modified duration, DV01 (PV01) and convexity, with the formulas explained.">
+<meta name="description" content="What is DV01? Free bond calculator for price, duration, DV01 (PV01) and convexity, with a worked example, DV01 by maturity and a DV01 hedge ratio.">
 <link rel="canonical" href="https://ledgercurve.github.io/bond-dv01-duration-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ledger &amp; Curve">
@@ -13,9 +13,11 @@
 <meta property="og:url" content="https://ledgercurve.github.io/bond-dv01-duration-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bond DV01, Duration & Convexity Calculator","url":"https://ledgercurve.github.io/bond-dv01-duration-calculator/","dateModified":"2026-11-29","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for a fixed-coupon bond's price, Macaulay and modified duration, DV01 and convexity from its yield."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bond DV01, Duration & Convexity Calculator","url":"https://ledgercurve.github.io/bond-dv01-duration-calculator/","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for a fixed-coupon bond's price, Macaulay and modified duration, DV01 and convexity from its yield."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is DV01?","acceptedAnswer":{"@type":"Answer","text":"DV01 (dollar value of one basis point, also called PV01) is how much a bond's price changes when its yield moves by 0.01%. It is approximately modified duration × price × 0.0001."}},
+{"@type":"Question","name":"How do you calculate DV01?","acceptedAnswer":{"@type":"Answer","text":"DV01 per 100 face = modified duration × price × 0.0001. Example: a 10-year 4.5% semi-annual bond yielding 4.25% has price 102.0195 and modified duration 8.0130, so DV01 = 8.0130 × 102.0195 × 0.0001 ≈ 0.0817 per 100, or about 8,175 per basis point on 10,000,000 face. Repricing the bond 1bp up and 1bp down gives the same answer."}},
+{"@type":"Question","name":"How do you use DV01 to hedge?","acceptedAnswer":{"@type":"Answer","text":"Hedge face amount = position DV01 ÷ hedge instrument DV01 per 100 × 100. To DV01-hedge 10,000,000 of the 10-year bond (DV01 ≈ 8,175) with a 2-year bond whose DV01 is about 0.0190 per 100, you need roughly 42.9 million face of the 2-year."}},
 {"@type":"Question","name":"What is the difference between Macaulay and modified duration?","acceptedAnswer":{"@type":"Answer","text":"Macaulay duration is the present-value-weighted average time to the bond's cash flows, in years. Modified duration = Macaulay duration ÷ (1 + yield per period) and measures the percentage price change for a 1% change in yield."}},
 {"@type":"Question","name":"Why does convexity matter?","acceptedAnswer":{"@type":"Answer","text":"Duration is a straight-line approximation. Convexity measures the curvature of the price–yield relationship, so price change ≈ −modified duration × Δy + ½ × convexity × Δy²."}}]}</script>
 </head>
@@ -42,13 +44,41 @@
 <li><strong>DV01</strong> = Modified duration × Price × 0.0001 (per 100 face); multiply by face/100 for a position.</li>
 <li><strong>Convexity</strong> = Σ t(t+1) × PV(CF<sub>t</sub>) ÷ [Price × (1 + y/f)<sup>2</sup> × f<sup>2</sup>].</li>
 </ul>
+<h2>What is DV01? A worked example</h2>
+<p><strong>DV01</strong> ("dollar value of an 01", also called <strong>PV01</strong> or <strong>BPV</strong>, basis point value) is the change in a bond's price when its yield moves by one basis point (0.01%). Traders quote it as a positive number: a long bond position loses roughly its DV01 for every 1bp rise in yield and gains roughly the same for every 1bp fall.</p>
+<p>Take the calculator's default bond: 10 years to maturity, 4.5% annual coupon paid semi-annually, yield 4.25%.</p>
+<ul>
+<li>Price = <strong>102.0195</strong> per 100 face; Macaulay duration = 8.1833 years; modified duration = 8.1833 ÷ (1 + 0.0425/2) = <strong>8.0130</strong>.</li>
+<li>DV01 = 8.0130 × 102.0195 × 0.0001 = <strong>0.0817 per 100 face</strong>.</li>
+<li>For 10,000,000 face: 0.0817 × 10,000,000 ÷ 100 ≈ <strong>8,175 per basis point</strong>.</li>
+<li>Check by "bump and reprice": at 4.26% the price is 101.9378 and at 4.24% it is 102.1013. Half the difference is 0.0817 — the same DV01.</li>
+</ul>
+<h3>DV01 by maturity</h3>
+<p>Same 4.5% semi-annual coupon and 4.25% yield, different maturities. Longer bonds carry far more rate risk per unit of face value:</p>
+<table>
+<tr><th>Maturity</th><th>Price</th><th>Modified duration</th><th>DV01 per 100</th><th>DV01 on 10m face</th></tr>
+<tr><td>2 years</td><td>100.4745</td><td>1.8949</td><td>0.0190</td><td>1,904</td></tr>
+<tr><td>5 years</td><td>101.1155</td><td>4.4416</td><td>0.0449</td><td>4,491</td></tr>
+<tr><td>10 years</td><td>102.0195</td><td>8.0130</td><td>0.0817</td><td>8,175</td></tr>
+<tr><td>30 years</td><td>104.2165</td><td>16.6662</td><td>0.1737</td><td>17,369</td></tr>
+</table>
+<h3>Using DV01 to size a hedge</h3>
+<p>To offset the rate risk of one bond with another, match DV01s: hedge face = position DV01 ÷ hedge DV01 per 100 × 100. Hedging 10,000,000 of the 10-year bond (DV01 ≈ 8,175) with the 2-year bond above (DV01 ≈ 0.0190 per 100) needs about <strong>42.9 million</strong> face of the 2-year. The hedge is DV01-neutral for parallel moves only — if the curve steepens or flattens, the two legs move by different amounts.</p>
+<h3>Large moves: duration vs convexity</h3>
+<p>DV01 is a one-basis-point measure. For a 50bp rise in yield on the 10-year bond, duration alone predicts a price change of −4.087; adding convexity (76.66) gives −3.990, almost exactly the true change of −3.991. For a 50bp fall, duration predicts +4.087 while the true change is +4.187. That asymmetry is convexity.</p>
+<h3>DV01 vs PV01 vs duration</h3>
+<ul>
+<li><strong>DV01 / PV01 / BPV</strong> — price change in money for a 1bp yield move (here per 100 face, or for a position).</li>
+<li><strong>Modified duration</strong> — percentage price change for a 1% (100bp) yield move; DV01 = modified duration × price × 0.0001.</li>
+<li><strong>Macaulay duration</strong> — weighted-average time to cash flows, in years. Some desks also use PV01 to mean the value of a 1bp change in a swap's fixed rate; for a bond priced off its own yield the numbers are the same idea.</li>
+</ul>
 <h2>FAQ</h2>
 <h3>What is DV01?</h3><p>DV01 (dollar value of one basis point, also called PV01) is how much a bond's price changes when its yield moves by 0.01%. It is approximately modified duration × price × 0.0001.</p>
 <h3>What is the difference between Macaulay and modified duration?</h3><p>Macaulay duration is the present-value-weighted average time to the bond's cash flows, in years. Modified duration = Macaulay duration ÷ (1 + yield per period) and measures the percentage price change for a 1% change in yield.</p>
 <h3>Why does convexity matter?</h3><p>Duration is a straight-line approximation. Convexity measures the curvature of the price–yield relationship, so price change ≈ −modified duration × Δy + ½ × convexity × Δy².</p>
 <p class="note"><em>Educational tool only — not investment advice. Simplified: settlement on a coupon date, no accrued interest or day-count conventions, flat yield.</em></p>
 <p><strong>Open source:</strong> the same formulas are available as a tested, MIT-licensed JavaScript library — <a href="https://github.com/LedgerCurve/bond-math">bond-math on GitHub</a>.</p>
-<p class="note">Last updated: 29 November 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 30 November 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
 <footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
 <script>
