@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://ledgercurve.github.io/uk-side-hustle-tax-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Side Hustle Tax Calculator 2026/27","url":"https://ledgercurve.github.io/uk-side-hustle-tax-calculator/","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free calculator estimating extra income tax and Class 4 National Insurance on UK side income for 2026/27, stacked on top of a salary."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Side Hustle Tax Calculator 2026/27","url":"https://ledgercurve.github.io/uk-side-hustle-tax-calculator/","dateModified":"2026-12-01","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free calculator estimating extra income tax and Class 4 National Insurance on UK side income for 2026/27, stacked on top of a salary."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Do I need to declare side hustle income to HMRC?","acceptedAnswer":{"@type":"Answer","text":"If your gross trading income is over £1,000 in the tax year, you generally need to register for Self Assessment and declare it. At £1,000 or less, the trading allowance usually means it is tax-free and you do not need to report it."}},
 {"@type":"Question","name":"What is the £1,000 trading allowance?","acceptedAnswer":{"@type":"Answer","text":"A tax-free allowance of up to £1,000 a year for trading income. You can deduct it instead of your actual expenses — whichever is bigger — but not both."}},
@@ -45,6 +45,25 @@
 <li>Making Tax Digital for Income Tax applies from April 2026 if gross self-employment and property income is over £50,000 (falling to £30,000 from April 2027)</li>
 </ul>
 
+<h2>Worked examples: how much to set aside (2026/27)</h2>
+<p>Each row is an employee in England, Wales or Northern Ireland with a side hustle, run through the calculator above. Side income is taxed at your marginal rate on top of your salary; Class 4 National Insurance only applies once side profit itself is over £12,570.</p>
+<table>
+<thead><tr><th>Salary</th><th>Side income (gross)</th><th>Expenses</th><th>Deduction used</th><th>Taxable side profit</th><th>Extra income tax</th><th>Class 4 NI</th><th>Set aside</th></tr></thead>
+<tbody>
+<tr><td>£35,000</td><td>£5,000</td><td>£800</td><td>£1,000 trading allowance</td><td>£4,000</td><td>£800</td><td>£0</td><td>£800 (16%)</td></tr>
+<tr><td>£48,000</td><td>£8,000</td><td>£1,500</td><td>Actual expenses</td><td>£6,500</td><td>£2,146</td><td>£0</td><td>£2,146 (27%)</td></tr>
+<tr><td>£25,000</td><td>£20,000</td><td>£3,000</td><td>Actual expenses</td><td>£17,000</td><td>£3,400</td><td>£266</td><td>£3,666 (18%)</td></tr>
+<tr><td>£90,000</td><td>£15,000</td><td>£2,000</td><td>Actual expenses</td><td>£13,000</td><td>£5,800</td><td>£26</td><td>£5,826 (39%)</td></tr>
+</tbody>
+</table>
+<p>Why the rates differ:</p>
+<ul>
+<li><strong>£35,000 salary:</strong> expenses of £800 are less than £1,000, so the trading allowance is used. All £4,000 of profit falls in the 20% band.</li>
+<li><strong>£48,000 salary:</strong> only £2,270 of basic-rate band is left above the salary (£50,270 − £48,000). That slice is taxed at 20% (£454) and the remaining £4,230 at 40% (£1,692).</li>
+<li><strong>£25,000 salary, £17,000 profit:</strong> total income of £42,000 stays in the basic-rate band (£3,400 tax). Class 4 NI is 6% of the profit above £12,570: 6% × £4,430 = £266.</li>
+<li><strong>£90,000 salary:</strong> total income of £103,000 is £3,000 over £100,000, so the personal allowance falls by £1,500. The extra tax of £5,800 on £13,000 of profit is an effective 44.6% — the start of the 60% effective band between £100,000 and £125,140.</li>
+</ul>
+
 <p><strong>Related guide:</strong> <a href="https://ledgercurve.gumroad.com/p/uk-side-hustle-tax-2026-27-how-much-to-set-aside-income-tax-class-4-ni-and-the-1-000-allowance">UK side hustle tax 2026/27: how much to set aside</a></p>
 <h2>FAQ</h2>
 <h3>Do I need to declare side hustle income to HMRC?</h3>
@@ -58,7 +77,7 @@
 
 <p class="note"><em>Estimate only — not tax, legal or financial advice. Does not cover Scottish income tax, student loans, pension relief, dividends, savings interest, the High Income Child Benefit Charge, losses or rental income. Check GOV.UK before filing.</em></p>
 <p><strong>Open source:</strong> the same calculation, with tests, is available as an MIT-licensed JavaScript library — <a href="https://github.com/LedgerCurve/uk-side-hustle-tax">uk-side-hustle-tax on GitHub</a>.</p>
-<p class="note">Last updated: 30 November 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 1 December 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
 <footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
 <script>
