@@ -11,4 +11,10 @@ Source for **https://ledgercurve.github.io/** — free, browser-only calculators
 
 Sources and update schedule: [About & methodology](https://ledgercurve.github.io/about/). Spreadsheet versions: [ledgercurve.gumroad.com](https://ledgercurve.gumroad.com/).
 
+## Open-source code (MIT, tested, no dependencies)
+
+- [ifta-fuel-tax](https://github.com/LedgerCurve/ifta-fuel-tax) — IFTA fleet MPG, taxable gallons, tax due, credits and net by state
+- [uk-side-hustle-tax](https://github.com/LedgerCurve/uk-side-hustle-tax) — UK 2026/27 extra income tax, Class 4 NI, trading allowance
+- [bond-math](https://github.com/LedgerCurve/bond-math) — bond price/yield, duration, DV01, convexity
+
 *Estimates only — not tax, legal, accounting or financial advice.*
