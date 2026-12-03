@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://ledgercurve.github.io/ifta-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IFTA Fuel Tax Calculator 2026","url":"https://ledgercurve.github.io/ifta-calculator/","dateModified":"2026-11-29","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that estimates IFTA fuel tax due or credit by US state from miles driven and gallons purchased, using 4Q 2026 diesel rates."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IFTA Fuel Tax Calculator 2026","url":"https://ledgercurve.github.io/ifta-calculator/","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that estimates IFTA fuel tax due or credit by US state from miles driven and gallons purchased, using 4Q 2026 diesel rates."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How is IFTA fuel tax calculated?","acceptedAnswer":{"@type":"Answer","text":"Divide total miles in all jurisdictions by total gallons to get fleet MPG. For each state, taxable gallons = miles in that state ÷ MPG. Tax due = taxable gallons × the state's rate (plus any surcharge). Credit = gallons bought in that state × the state's rate. Net = tax due − credit."}},
 {"@type":"Question","name":"Does IFTA apply to my truck?","acceptedAnswer":{"@type":"Answer","text":"IFTA generally applies to vehicles used in two or more member jurisdictions that have two axles and a gross vehicle weight over 26,000 lb, three or more axles, or are used in a combination over 26,000 lb."}},
@@ -45,6 +45,18 @@
 </ol>
 
 <p><strong>Related guide:</strong> <a href="https://ledgercurve.gumroad.com/p/ifta-in-2026-5-ways-owner-operators-track-miles-and-fuel-tax-spreadsheet-vs-eld-vs-accountant">IFTA in 2026: 5 ways owner-operators track miles and fuel tax</a></p>
+<h2>Worked example: Illinois and Indiana</h2>
+<p>A truck drives 10,000 miles in the quarter and buys 1,600 gallons of diesel, so fleet MPG is 10,000 ÷ 1,600 = 6.25. It drove 4,000 miles in Illinois and 6,000 in Indiana, and bought all 1,600 gallons in Indiana. Using the 4Q 2026 rates above (Illinois $0.7380, Indiana $0.6300):</p>
+<table>
+<thead><tr><th>State</th><th>Taxable gallons</th><th>Tax due</th><th>Credit</th><th>Net</th></tr></thead>
+<tbody>
+<tr><td>Illinois</td><td>4,000 ÷ 6.25 = 640</td><td>640 × 0.7380 = $472.32</td><td>$0.00</td><td>$472.32 owed</td></tr>
+<tr><td>Indiana</td><td>6,000 ÷ 6.25 = 960</td><td>960 × 0.6300 = $604.80</td><td>1,600 × 0.6300 = $1,008.00</td><td>$403.20 credit</td></tr>
+<tr><td><strong>Total</strong></td><td>1,600</td><td>$1,077.12</td><td>$1,008.00</td><td><strong>$69.12 owed</strong></td></tr>
+</tbody>
+</table>
+<p>The net is positive because the fuel was bought in the cheaper state but part of it was burned in the more expensive one. Buying fuel where you drive the most miles, or in lower-rate states, changes the credits but never the total taxable gallons.</p>
+<p><strong>Open source:</strong> the same formulas are available as a tested, dependency-free JavaScript module — <a href="https://github.com/LedgerCurve/ifta-fuel-tax">ifta-fuel-tax on GitHub</a> (MIT licence).</p>
 <h2>FAQ</h2>
 <h3>Does IFTA apply to my truck?</h3>
 <p>IFTA generally applies to vehicles used in two or more member jurisdictions (the 48 contiguous US states and 10 Canadian provinces) that have two axles and a gross vehicle weight over 26,000 lb, three or more axles, or are used in a combination over 26,000 lb.</p>
@@ -111,7 +123,7 @@
 <p class="note">Source: IFTA, Inc. 4Q 2026 tax rate matrix (posted November 2026; not final until 4 December 2026). Ohio's matrix shows a rate change from 4 October 2026 — check the matrix if you drove in Ohio. Rates change every quarter; verify at iftach.org before filing.</p>
 
 <p class="note"><em>This calculator gives an estimate for planning only. It is not tax, legal or accounting advice and does not file a return. Check your figures with your base jurisdiction and the official IFTA rate matrix before filing.</em></p>
-<p class="note">Last updated: 29 November 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 3 December 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
 <footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
 <script>
