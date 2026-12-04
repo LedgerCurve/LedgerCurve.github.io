@@ -14,6 +14,7 @@
 - [ifta-fuel-tax](https://github.com/LedgerCurve/ifta-fuel-tax): IFTA fleet MPG, taxable gallons, tax due, credits, surcharges and net by jurisdiction in plain JavaScript, with tests.
 - [uk-side-hustle-tax](https://github.com/LedgerCurve/uk-side-hustle-tax): UK 2026/27 extra income tax, Class 4 NI and trading allowance in plain JavaScript, with tests.
 - [bond-math](https://github.com/LedgerCurve/bond-math): bond price/yield, duration, DV01 and convexity in plain JavaScript, with tests.
+- [state-corporate-tax](https://github.com/LedgerCurve/state-corporate-tax): 2026 state corporate income tax brackets for all 50 states + DC as a JSON dataset (source: Tax Foundation), with a plain JavaScript calculator for state tax, federal 21% and combined effective rate, with tests.
 
 ## About
 
