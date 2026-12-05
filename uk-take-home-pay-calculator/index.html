@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Take-Home Pay Calculator 2026/27 | 英国税后工资计算器</title>
+<meta name="description" content="Free UK take-home pay calculator for 2026/27: income tax, National Insurance, student loan and pension from your salary, incl. Scotland. English and 中文.">
+<link rel="canonical" href="https://ledgercurve.github.io/uk-take-home-pay-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ledger &amp; Curve">
+<meta property="og:title" content="UK Take-Home Pay Calculator 2026/27 — Salary After Tax, NI &amp; Student Loan (English / 中文)">
+<meta property="og:description" content="Enter your salary to see 2026/27 income tax, National Insurance, student loan, pension and monthly take-home pay. England, Wales, NI and Scotland. 中英双语。">
+<meta property="og:url" content="https://ledgercurve.github.io/uk-take-home-pay-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UK Take-Home Pay Calculator 2026/27","alternateName":"英国税后工资计算器 2026/27","url":"https://ledgercurve.github.io/uk-take-home-pay-calculator/","inLanguage":["en","zh-Hans"],"dateModified":"2026-12-05","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"description":"Free calculator for UK take-home pay in the 2026/27 tax year: income tax (England, Wales, Northern Ireland or Scotland), employee National Insurance, student loan and pension deductions."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much is £30,000 after tax in the UK in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"In England, Wales or Northern Ireland, a £30,000 salary with no pension or student loan leaves about £25,120 a year (£2,093 a month): £3,486 income tax and £1,394 employee National Insurance."}},{"@type":"Question","name":"How much is £50,000 after tax in the UK in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"About £39,520 a year (£3,293 a month) in England, Wales or Northern Ireland: £7,486 income tax and £2,994 National Insurance, with no pension or student loan."}},{"@type":"Question","name":"What are the 2026/27 income tax and National Insurance rates?","acceptedAnswer":{"@type":"Answer","text":"Personal allowance £12,570 (reduced by £1 for every £2 of income over £100,000). England, Wales and Northern Ireland: 20% on the first £37,700 of taxable income, 40% up to £125,140, 45% above. Employee Class 1 National Insurance: 8% on earnings between £12,570 and £50,270, 2% above."}},{"@type":"Question","name":"How is Scottish income tax different?","acceptedAnswer":{"@type":"Answer","text":"Scotland has six bands for 2026/27 on income above the personal allowance: 19% starter (first £3,967), 20% basic (to £16,956), 21% intermediate (to £31,092), 42% higher (to £62,430), 45% advanced (to £125,140) and 48% top. National Insurance is the same across the UK."}},{"@type":"Question","name":"Why is the tax rate 60% between £100,000 and £125,140?","acceptedAnswer":{"@type":"Answer","text":"Above £100,000 the personal allowance falls by £1 for every £2 of income, so each extra £1 is taxed at 40% and also pulls 50p of allowance into tax at 40% — an effective 60% income tax rate (62% with 2% National Insurance) until the allowance is gone at £125,140."}},{"@type":"Question","name":"How much student loan do I repay in 2026/27?","acceptedAnswer":{"@type":"Answer","text":"9% of earnings above the plan threshold: Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000; postgraduate loans 6% above £21,000."}}]}</script>
+</head>
+<body>
+<header><a href="/">Ledger &amp; Curve</a><nav><a href="/uk-take-home-pay-calculator/">UK take-home pay</a><a href="/ifta-calculator/">IFTA</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a><a href="/state-corporate-tax-calculator/">State corporate tax</a><a href="/bond-dv01-duration-calculator/">Bond DV01</a><a href="/about/">About</a></nav></header>
+<main>
+<h1>UK Take-Home Pay Calculator 2026/27 <span lang="zh-Hans">· 英国税后工资计算器</span></h1>
+<p class="lead">Enter your annual salary to see your 2026/27 income tax, employee National Insurance, student loan and pension deductions, and what lands in your bank account each month. Covers England, Wales, Northern Ireland and Scotland. Free, runs in your browser, nothing is stored.</p>
+<p class="lead" lang="zh-Hans">输入年薪（税前），即可算出 2026/27 税年的个人所得税、国民保险（NI）、学生贷款和养老金扣款，以及每月实际到手工资。适用于英格兰、威尔士、北爱尔兰和苏格兰。免费，只在浏览器里计算，不保存任何数据。</p>
+
+<div class="card">
+<label for="s">Annual salary before tax (£) · 税前年薪</label><input id="s" type="number" min="0" step="500" placeholder="e.g. 40000">
+<label for="r">Where you pay income tax · 纳税地区</label><select id="r"><option value="e">England, Wales or Northern Ireland · 英格兰/威尔士/北爱</option><option value="s">Scotland · 苏格兰</option></select>
+<label for="p">Workplace pension (% of salary) · 养老金比例</label><input id="p" type="number" min="0" max="100" step="0.5" placeholder="e.g. 5">
+<label for="pt">Pension type · 养老金类型</label><select id="pt"><option value="net">Net pay arrangement (tax relief) · 税前扣除</option><option value="ss">Salary sacrifice (tax + NI saved) · 薪酬牺牲</option></select>
+<label for="sl">Student loan plan · 学生贷款</label><select id="sl"><option value="0">None · 无</option><option value="1">Plan 1</option><option value="2">Plan 2</option><option value="4">Plan 4 (Scotland)</option><option value="5">Plan 5</option></select>
+<label><input id="pg" type="checkbox" style="width:auto"> Postgraduate loan · 研究生贷款</label>
+<button onclick="calc()">Calculate · 计算</button>
+<div id="out" style="margin-top:16px"></div>
+</div>
+
+<h2>2026/27 rates used <span lang="zh-Hans">· 2026/27 税率</span></h2>
+<ul>
+<li>Personal allowance £12,570, reduced by £1 for every £2 of income over £100,000 (gone at £125,140)</li>
+<li>England, Wales, Northern Ireland: 20% on the first £37,700 of taxable income, 40% up to £125,140, 45% above</li>
+<li>Scotland: 19% (first £3,967 above the allowance), 20% to £16,956, 21% to £31,092, 42% to £62,430, 45% to £125,140, 48% above</li>
+<li>Employee Class 1 National Insurance (category A): 8% on earnings £12,570–£50,270, 2% above</li>
+<li>Student loans: 9% above £26,900 (Plan 1), £29,385 (Plan 2), £33,795 (Plan 4), £25,000 (Plan 5); postgraduate loan 6% above £21,000</li>
+</ul>
+<p class="note">Source: HMRC, <a href="https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027">Rates and thresholds for employers 2026 to 2027</a>.</p>
+
+<h2>Take-home pay table 2026/27 (England, Wales, NI) <span lang="zh-Hans">· 税后工资速查表</span></h2>
+<p>Standard 1257L tax code, no pension, no student loan, category A National Insurance.</p>
+<div class="scroll"><table>
+<thead><tr><th>Salary 年薪</th><th>Income tax 所得税</th><th>National Insurance 国民保险</th><th>Take-home per year 年到手</th><th>Per month 月到手</th></tr></thead>
+<tbody>
+<tr><td>£25,000</td><td>£2,486</td><td>£994</td><td>£21,520</td><td>£1,793</td></tr>
+<tr><td>£30,000</td><td>£3,486</td><td>£1,394</td><td>£25,120</td><td>£2,093</td></tr>
+<tr><td>£35,000</td><td>£4,486</td><td>£1,794</td><td>£28,720</td><td>£2,393</td></tr>
+<tr><td>£40,000</td><td>£5,486</td><td>£2,194</td><td>£32,320</td><td>£2,693</td></tr>
+<tr><td>£50,000</td><td>£7,486</td><td>£2,994</td><td>£39,520</td><td>£3,293</td></tr>
+<tr><td>£60,000</td><td>£11,432</td><td>£3,211</td><td>£45,357</td><td>£3,780</td></tr>
+<tr><td>£75,000</td><td>£17,432</td><td>£3,511</td><td>£54,057</td><td>£4,505</td></tr>
+<tr><td>£100,000</td><td>£27,432</td><td>£4,011</td><td>£68,557</td><td>£5,713</td></tr>
+<tr><td>£110,000</td><td>£33,432</td><td>£4,211</td><td>£72,357</td><td>£6,030</td></tr>
+<tr><td>£150,000</td><td>£53,703</td><td>£5,011</td><td>£91,286</td><td>£7,607</td></tr>
+</tbody>
+</table></div>
+
+<h2>Scotland vs the rest of the UK <span lang="zh-Hans">· 苏格兰与英格兰对比</span></h2>
+<div class="scroll"><table>
+<thead><tr><th>Salary</th><th>Take-home: England, Wales, NI</th><th>Take-home: Scotland</th><th>Difference</th></tr></thead>
+<tbody>
+<tr><td>£30,000</td><td>£25,120</td><td>£25,155</td><td>+£35</td></tr>
+<tr><td>£50,000</td><td>£39,520</td><td>£38,024</td><td>−£1,496</td></tr>
+<tr><td>£75,000</td><td>£54,057</td><td>£52,007</td><td>−£2,050</td></tr>
+</tbody>
+</table></div>
+<p>Scottish taxpayers pay slightly less on lower salaries (the 19% starter band) and more from about £33,500 up, because of the 21% intermediate and 42% higher rates.</p>
+
+<h2>Worked examples <span lang="zh-Hans">· 计算示例</span></h2>
+<ul>
+<li><strong>£50,000 salary:</strong> taxable income is £50,000 − £12,570 = £37,430, all at 20% = £7,486. National Insurance is 8% × (£50,000 − £12,570) = £2,994. Take-home £39,520 a year, £3,293 a month.</li>
+<li><strong>£35,000 with a Plan 2 student loan:</strong> repayment is 9% × (£35,000 − £29,385) = £505 a year, so take-home falls to £28,214 (£2,351 a month).</li>
+<li><strong>£40,000 with a 5% pension:</strong> a £2,000 contribution through a net pay arrangement saves 20% income tax (take-home £30,720); through salary sacrifice it also saves 8% National Insurance (take-home £30,880).</li>
+<li><strong>£110,000 salary:</strong> income is £10,000 over £100,000, so the personal allowance falls by £5,000 to £7,570. Income tax is £33,432 — £6,000 more than at £100,000 on just £10,000 of extra pay, the 60% effective band.</li>
+</ul>
+
+<section lang="zh-Hans">
+<h2>中文说明：英国工资怎么扣税？</h2>
+<p>在英国打工，雇主通过 PAYE 每月直接从工资里扣掉个人所得税和国民保险（National Insurance，NI）。2026/27 税年（2026年4月6日至2027年4月5日）的规则：</p>
+<ul>
+<li><strong>个人免税额</strong> £12,570：这部分收入不交所得税。年收入超过 £100,000 后，每多赚 £2，免税额减少 £1，到 £125,140 时完全取消。</li>
+<li><strong>所得税（英格兰、威尔士、北爱尔兰）</strong>：免税额以上的前 £37,700 按 20%，其后到 £125,140 按 40%，再往上 45%。</li>
+<li><strong>苏格兰</strong>税率不同：19%、20%、21%、42%、45%、48% 六档。</li>
+<li><strong>国民保险（员工）</strong>：年收入 £12,570 到 £50,270 之间按 8%，超过 £50,270 的部分按 2%。全英统一。</li>
+<li><strong>学生贷款</strong>：超过门槛的部分按 9% 还款（Plan 2 门槛 £29,385）；研究生贷款超过 £21,000 按 6%。</li>
+</ul>
+<p>例：年薪 £50,000（英格兰，无养老金、无学生贷款），所得税 £7,486，国民保险 £2,994，全年到手约 £39,520，每月约 £3,293。年薪 £30,000，每月到手约 £2,093。</p>
+<p>注意：年收入在 £100,000 到 £125,140 之间时，由于免税额被逐步收回，实际边际税率高达 60%（加上 2% NI 为 62%）。通过薪酬牺牲（salary sacrifice）多交养老金，可以把收入降回 £100,000 以下。</p>
+</section>
+
+<h2>FAQ</h2>
+<h3>How much is £30,000 after tax in the UK in 2026/27?</h3>
+<p>In England, Wales or Northern Ireland, a £30,000 salary with no pension or student loan leaves about £25,120 a year (£2,093 a month): £3,486 income tax and £1,394 employee National Insurance.</p>
+<h3>How much is £50,000 after tax in the UK in 2026/27?</h3>
+<p>About £39,520 a year (£3,293 a month) in England, Wales or Northern Ireland: £7,486 income tax and £2,994 National Insurance, with no pension or student loan.</p>
+<h3>What are the 2026/27 income tax and National Insurance rates?</h3>
+<p>Personal allowance £12,570 (reduced by £1 for every £2 of income over £100,000). England, Wales and Northern Ireland: 20% on the first £37,700 of taxable income, 40% up to £125,140, 45% above. Employee Class 1 National Insurance: 8% on earnings between £12,570 and £50,270, 2% above.</p>
+<h3>How is Scottish income tax different?</h3>
+<p>Scotland has six bands for 2026/27 on income above the personal allowance: 19% starter (first £3,967), 20% basic (to £16,956), 21% intermediate (to £31,092), 42% higher (to £62,430), 45% advanced (to £125,140) and 48% top. National Insurance is the same across the UK.</p>
+<h3>Why is the tax rate 60% between £100,000 and £125,140?</h3>
+<p>Above £100,000 the personal allowance falls by £1 for every £2 of income, so each extra £1 is taxed at 40% and also pulls 50p of allowance into tax at 40% — an effective 60% income tax rate (62% with 2% National Insurance) until the allowance is gone at £125,140.</p>
+<h3>How much student loan do I repay in 2026/27?</h3>
+<p>9% of earnings above the plan threshold: Plan 1 £26,900, Plan 2 £29,385, Plan 4 £33,795, Plan 5 £25,000; postgraduate loans 6% above £21,000.</p>
+
+<p><strong>Side income too?</strong> If you also earn from freelancing or selling online, use the <a href="/uk-side-hustle-tax-calculator/">UK side hustle tax calculator</a> to see the extra tax and Class 4 NI to set aside.</p>
+<p class="note"><em>Estimate only — not tax, legal or financial advice. Assumes a standard 1257L tax code, category A National Insurance worked out on an annual basis, and employment income only. Does not cover benefits in kind, the High Income Child Benefit Charge, Marriage Allowance, relief-at-source pensions, dividends or other income. Check your payslip and GOV.UK.</em></p>
+<p class="note">Last updated: 5 December 2026 · <a href="/about/">Sources and methodology</a></p>
+</main>
+<footer>Ledger &amp; Curve — free calculators and spreadsheet tools. General information and estimates only — not tax, legal, accounting or financial advice.</footer>
+<script>
+function itax(x,sc){const pa=Math.max(0,12570-Math.max(0,(x-100000)/2));const t=Math.max(0,x-pa);
+if(!sc)return .2*Math.min(t,37700)+.4*Math.max(0,Math.min(t,125140)-37700)+.45*Math.max(0,t-125140);
+const b=[[3967,.19],[16956,.20],[31092,.21],[62430,.42],[125140,.45],[Infinity,.48]];let lo=0,tax=0;for(const[hi,r]of b){tax+=r*Math.max(0,Math.min(t,hi)-lo);lo=hi}return tax}
+function ni(x){return .08*Math.max(0,Math.min(x,50270)-12570)+.02*Math.max(0,x-50270)}
+const SL={1:26900,2:29385,4:33795,5:25000};
+const f=n=>'£'+Math.round(n).toLocaleString('en-GB');
+function calc(){const v=id=>document.getElementById(id);const S=+v('s').value||0,sc=v('r').value==='s',p=(+v('p').value||0)/100,pt=v('pt').value,plan=+v('sl').value,pg=v('pg').checked;
+const pc=S*p,niPay=pt==='ss'?S-pc:S,taxPay=S-pc;
+const tax=itax(taxPay,sc),n=ni(niPay),sl=plan?.09*Math.max(0,niPay-SL[plan]):0,pgl=pg?.06*Math.max(0,niPay-21000):0,net=S-pc-tax-n-sl-pgl;
+const row=(a,b,c)=>'<tr><td>'+a+'</td><td>'+f(b)+'</td><td>'+f(b/12)+'</td></tr>';
+v('out').innerHTML='<table><tr><th></th><th>Year 年</th><th>Month 月</th></tr>'+row('Salary 税前工资',S)+(pc?row('Pension 养老金',pc):'')+row('Income tax 所得税',tax)+row('National Insurance 国民保险',n)+(sl?row('Student loan 学生贷款',sl):'')+(pgl?row('Postgraduate loan 研究生贷款',pgl):'')+row('<strong>Take-home 到手</strong>',net)+'</table><p class="result">Take-home ≈ '+f(net/12)+' a month · 每月到手约 '+f(net/12)+'</p>'}
+</script>
+</body>
+</html>
