@@ -1,9 +1,10 @@
 # Ledger & Curve
 
-> Free browser-based tax and finance calculators, updated for 2026: IFTA fuel tax by state, UK side hustle tax 2026/27, US state corporate income tax (all 50 states + DC), and bond DV01 / duration / convexity. No sign-up; calculations run in the browser.
+> Free browser-based tax and finance calculators, updated for 2026: UK take-home pay 2026/27 (English and Chinese), IFTA fuel tax by state, UK side hustle tax 2026/27, US state corporate income tax (all 50 states + DC), and bond DV01 / duration / convexity. No sign-up; calculations run in the browser.
 
 ## Calculators
 
+- [UK Take-Home Pay Calculator 2026/27 (英国税后工资计算器)](https://ledgercurve.github.io/uk-take-home-pay-calculator/): salary -> income tax (England/Wales/NI or Scotland), employee Class 1 NI (8% on £12,570-£50,270, 2% above), student loan (Plans 1, 2, 4, 5, postgraduate) and pension, with annual and monthly take-home pay. Example: £50,000 in England with no pension or student loan -> £7,486 income tax, £2,994 NI, £39,520 a year (£3,293 a month) take-home. Includes a 2026/27 take-home table from £25,000 to £150,000, a Scotland comparison and a Chinese-language explainer.
 - [IFTA Fuel Tax Calculator 2026](https://ledgercurve.github.io/ifta-calculator/): miles and gallons by state -> fleet MPG, taxable gallons, tax due or credit per state and net IFTA amount, using 4Q 2026 diesel rates; includes an Illinois vs Indiana worked example (10,000 mi, 1,600 gal, 6.25 MPG: $472.32 owed to Illinois, $403.20 credit in Indiana, $69.12 net owed).
 - [UK Side Hustle Tax Calculator 2026/27](https://ledgercurve.github.io/uk-side-hustle-tax-calculator/): salary + side income -> extra income tax and Class 4 NI, £1,000 trading allowance vs expenses, % to set aside (England, Wales, NI).
 - [State Corporate Income Tax Calculator 2026](https://ledgercurve.github.io/state-corporate-tax-calculator/): federal 21% plus any state's 2026 brackets, combined effective rate, ranking of all 50 states + DC, plus a Nevada vs Illinois worked example (Illinois 9.5% = 7% + 2.5% replacement tax; Nevada has no corporate income tax but a Commerce Tax above $4m gross revenue).
