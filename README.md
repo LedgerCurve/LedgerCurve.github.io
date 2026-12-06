@@ -16,6 +16,7 @@ Sources and update schedule: [About & methodology](https://ledgercurve.github.io
 
 - [ifta-fuel-tax](https://github.com/LedgerCurve/ifta-fuel-tax) — IFTA fleet MPG, taxable gallons, tax due, credits and net by state
 - [uk-side-hustle-tax](https://github.com/LedgerCurve/uk-side-hustle-tax) — UK 2026/27 extra income tax, Class 4 NI, trading allowance
+- [uk-take-home-pay](https://github.com/LedgerCurve/uk-take-home-pay) — UK 2026/27 take-home pay: income tax incl. Scotland, NI, student loan, pension
 - [bond-math](https://github.com/LedgerCurve/bond-math) — bond price/yield, duration, DV01, convexity
 - [state-corporate-tax](https://github.com/LedgerCurve/state-corporate-tax) — 2026 state corporate income tax brackets (50 states + DC) as JSON, plus calculator
 
