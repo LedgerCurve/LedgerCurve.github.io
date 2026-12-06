@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>State Corporate Income Tax Calculator 2026 (50 States + DC)</title>
-<meta name="description" content="Free 2026 C-corp tax calculator: state corporate income tax for all 50 states + DC, federal 21% after the state deduction, and the combined effective rate.">
+<title>State Corporate Tax Rates 2026 &amp; Calculator (All 50 + DC)</title>
+<meta name="description" content="Corporate tax by state 2026: rates for all 50 states + DC, combined federal + state tax on $1M, and a free C-corp calculator with federal 21% included.">
 <link rel="canonical" href="https://ledgercurve.github.io/state-corporate-tax-calculator/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ledger &amp; Curve">
@@ -13,13 +13,15 @@
 <meta property="og:url" content="https://ledgercurve.github.io/state-corporate-tax-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"State Corporate Income Tax Calculator 2026","url":"https://ledgercurve.github.io/state-corporate-tax-calculator/","dateModified":"2026-12-04","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator estimating combined federal and state corporate income tax for a US C-corporation in any of the 50 states or DC using 2026 rates and brackets."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"State Corporate Income Tax Calculator 2026","url":"https://ledgercurve.github.io/state-corporate-tax-calculator/","dateModified":"2026-12-06","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator estimating combined federal and state corporate income tax for a US C-corporation in any of the 50 states or DC using 2026 rates and brackets."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is the federal corporate tax rate in 2026?","acceptedAnswer":{"@type":"Answer","text":"A flat 21% of taxable income for C-corporations. State corporate income tax is generally deductible when working out federal taxable income."}},
 {"@type":"Question","name":"Nevada vs Illinois: how much corporate tax would a company pay?","acceptedAnswer":{"@type":"Answer","text":"Illinois charges 9.5% on Illinois-apportioned net income (7% corporate income tax plus 2.5% personal property replacement tax). Nevada has no corporate income tax, but businesses with more than $4 million of Nevada gross revenue pay its Commerce Tax. On $1,000,000 of taxable income: Illinois state tax is $95,000 and federal tax is 21% × $905,000 = $190,050, so $285,050 in total; in Nevada the federal tax is $210,000 and there is no state income tax."}},
 {"@type":"Question","name":"Which states have no corporate income tax?","acceptedAnswer":{"@type":"Answer","text":"South Dakota and Wyoming have no corporate income tax. Nevada, Ohio, Texas and Washington have no corporate income tax but levy taxes on gross receipts or margins instead."}},
 {"@type":"Question","name":"Which state has the highest corporate income tax rate in 2026?","acceptedAnswer":{"@type":"Answer","text":"New Jersey's top rate of 11.5% (on companies with income over $10 million) is the highest; Minnesota (9.8%) and Illinois (9.5% including the replacement tax) follow."}},
-{"@type":"Question","name":"How is New Jersey corporate tax different?","acceptedAnswer":{"@type":"Answer","text":"New Jersey applies a single rate to the company's entire net income depending on which threshold it falls in, rather than taxing each slice at a different rate."}}]}</script>
+{"@type":"Question","name":"How is New Jersey corporate tax different?","acceptedAnswer":{"@type":"Answer","text":"New Jersey applies a single rate to the company's entire net income depending on which threshold it falls in, rather than taxing each slice at a different rate."}},
+{"@type":"Question","name":"Iowa vs Nevada: how much corporate tax would a company pay?","acceptedAnswer":{"@type":"Answer","text":"Iowa taxes corporate income at 5.5% on the first $100,000 and 7.1% above in 2026; Nevada has no corporate income tax (its Commerce Tax on gross revenue over $4 million is separate). On $1,000,000 of taxable income: Iowa state tax is $69,400 and federal tax is $195,426, so $264,826 in total (26.48%); in Nevada the total is the federal $210,000 (21%)."}},
+{"@type":"Question","name":"What is the combined federal and state corporate tax rate by state in 2026?","acceptedAnswer":{"@type":"Answer","text":"On $1,000,000 of taxable income the combined federal (21%) and state corporate income tax rate ranges from 21.00% in Nevada, Ohio, South Dakota, Texas, Washington and Wyoming (no corporate income tax) to 28.74% in Minnesota, with Illinois at 28.51% and New Jersey at 28.11%. Federal tax is worked out after deducting state tax."}}]}</script>
 </head>
 <body>
 <header><a href="/">Ledger &amp; Curve</a><nav><a href="/uk-take-home-pay-calculator/">UK take-home pay</a><a href="/ifta-calculator/">IFTA</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a><a href="/state-corporate-tax-calculator/">State corporate tax</a><a href="/bond-dv01-duration-calculator/">Bond DV01</a><a href="/about/">About</a></nav></header>
@@ -39,9 +41,66 @@
 <h2>FAQ</h2>
 <h3>What is the federal corporate tax rate in 2026?</h3><p>A flat 21% of taxable income for C-corporations. State corporate income tax is generally deductible when working out federal taxable income, which this calculator accounts for.</p>
 <h3>Nevada vs Illinois corporate tax: how big is the difference?</h3><p>Illinois charges <strong>9.5%</strong> on the net income apportioned to Illinois (7% corporate income tax + 2.5% personal property replacement tax). <strong>Nevada has no corporate income tax</strong>; instead, businesses with more than $4 million of Nevada gross revenue pay the Commerce Tax, a gross-receipts tax with rates that vary by industry (not modelled here).</p><p>Worked example, $1,000,000 of taxable income all apportioned to one state: in Illinois the state tax is $95,000, federal tax is 21% × ($1,000,000 − $95,000) = $190,050, total <strong>$285,050</strong> (28.5%). In Nevada there is no state income tax and federal tax is <strong>$210,000</strong> (21%). Before Commerce Tax, the Nevada company keeps $75,050 more. Real companies apportion income across the states they operate in, so being incorporated in Nevada does not by itself avoid Illinois tax on Illinois business.</p>
+<h3>Iowa vs Nevada corporate tax: what is the difference?</h3><p>Iowa taxes corporate income at <strong>5.5% on the first $100,000 and 7.1% above</strong> in 2026; Nevada has no corporate income tax (its Commerce Tax on gross revenue over $4 million is separate). On $1,000,000 of taxable income: Iowa state tax is $69,400, federal tax is 21% × $930,600 = $195,426, total <strong>$264,826</strong> (26.48%). In Nevada the total is the federal <strong>$210,000</strong> (21%), so $54,826 less before Commerce Tax.</p>
 <h3>Which states have no corporate income tax?</h3><p>South Dakota and Wyoming have no corporate income tax. Nevada, Ohio, Texas and Washington have no corporate income tax but levy taxes on gross receipts or margins instead — those are not modelled here.</p>
 <h3>Which state has the highest corporate income tax rate in 2026?</h3><p>New Jersey's top rate of 11.5% (on companies with income over $10 million) is the highest; Minnesota (9.8%) and Illinois (9.5% including the replacement tax) follow.</p>
 <h3>How is New Jersey corporate tax different?</h3><p>New Jersey applies a single rate to the company's entire net income depending on which threshold it falls in, rather than taxing each slice at a different rate. The calculator follows that rule.</p>
+<h2>Corporate tax by state 2026: combined federal + state tax on $1,000,000</h2>
+<p>The same <strong>$1,000,000 of taxable income</strong>, all apportioned to one state, run through each state's 2026 corporate income tax brackets and then federal tax at 21% after deducting the state tax. The combined effective rate ranges from <strong>21.00%</strong> in the six states with no corporate income tax (Nevada, Ohio, South Dakota, Texas, Washington, Wyoming) to <strong>28.74%</strong> in Minnesota. North Carolina (2%) is the lowest-taxing state that has a corporate income tax, at 22.58% combined.</p>
+<div class="scroll"><table><thead><tr><th>Rank</th><th>State</th><th>State tax</th><th>Federal tax</th><th>Combined tax</th><th>Combined rate</th></tr></thead><tbody>
+<tr><td>1</td><td>Nevada</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>1</td><td>Ohio</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>1</td><td>South Dakota</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>1</td><td>Texas</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>1</td><td>Washington</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>1</td><td>Wyoming</td><td>$0</td><td>$210,000</td><td>$210,000</td><td>21.00%</td></tr>
+<tr><td>7</td><td>North Carolina</td><td>$20,000</td><td>$205,800</td><td>$225,800</td><td>22.58%</td></tr>
+<tr><td>8</td><td>Missouri</td><td>$40,000</td><td>$201,600</td><td>$241,600</td><td>24.16%</td></tr>
+<tr><td>8</td><td>Oklahoma</td><td>$40,000</td><td>$201,600</td><td>$241,600</td><td>24.16%</td></tr>
+<tr><td>10</td><td>North Dakota</td><td>$42,185</td><td>$201,141</td><td>$243,326</td><td>24.33%</td></tr>
+<tr><td>11</td><td>Arkansas</td><td>$42,777</td><td>$201,017</td><td>$243,794</td><td>24.38%</td></tr>
+<tr><td>12</td><td>Colorado</td><td>$44,000</td><td>$200,760</td><td>$244,760</td><td>24.48%</td></tr>
+<tr><td>13</td><td>Utah</td><td>$45,000</td><td>$200,550</td><td>$245,550</td><td>24.55%</td></tr>
+<tr><td>14</td><td>Nebraska</td><td>$45,500</td><td>$200,445</td><td>$245,945</td><td>24.59%</td></tr>
+<tr><td>15</td><td>Arizona</td><td>$49,000</td><td>$199,710</td><td>$248,710</td><td>24.87%</td></tr>
+<tr><td>15</td><td>Indiana</td><td>$49,000</td><td>$199,710</td><td>$248,710</td><td>24.87%</td></tr>
+<tr><td>17</td><td>Mississippi</td><td>$49,700</td><td>$199,563</td><td>$249,263</td><td>24.93%</td></tr>
+<tr><td>18</td><td>Kentucky</td><td>$50,000</td><td>$199,500</td><td>$249,500</td><td>24.95%</td></tr>
+<tr><td>18</td><td>South Carolina</td><td>$50,000</td><td>$199,500</td><td>$249,500</td><td>24.95%</td></tr>
+<tr><td>20</td><td>Georgia</td><td>$51,900</td><td>$199,101</td><td>$251,001</td><td>25.10%</td></tr>
+<tr><td>21</td><td>Florida</td><td>$52,250</td><td>$199,028</td><td>$251,278</td><td>25.13%</td></tr>
+<tr><td>22</td><td>Idaho</td><td>$53,000</td><td>$198,870</td><td>$251,870</td><td>25.19%</td></tr>
+<tr><td>23</td><td>Louisiana</td><td>$55,000</td><td>$198,450</td><td>$253,450</td><td>25.35%</td></tr>
+<tr><td>24</td><td>New Mexico</td><td>$59,000</td><td>$197,610</td><td>$256,610</td><td>25.66%</td></tr>
+<tr><td>25</td><td>Michigan</td><td>$60,000</td><td>$197,400</td><td>$257,400</td><td>25.74%</td></tr>
+<tr><td>25</td><td>Virginia</td><td>$60,000</td><td>$197,400</td><td>$257,400</td><td>25.74%</td></tr>
+<tr><td>27</td><td>Hawaii</td><td>$62,750</td><td>$196,823</td><td>$259,573</td><td>25.96%</td></tr>
+<tr><td>28</td><td>Maine</td><td>$63,795</td><td>$196,603</td><td>$260,398</td><td>26.04%</td></tr>
+<tr><td>29</td><td>Alabama</td><td>$65,000</td><td>$196,350</td><td>$261,350</td><td>26.14%</td></tr>
+<tr><td>29</td><td>New York</td><td>$65,000</td><td>$196,350</td><td>$261,350</td><td>26.14%</td></tr>
+<tr><td>29</td><td>Tennessee</td><td>$65,000</td><td>$196,350</td><td>$261,350</td><td>26.14%</td></tr>
+<tr><td>29</td><td>West Virginia</td><td>$65,000</td><td>$196,350</td><td>$261,350</td><td>26.14%</td></tr>
+<tr><td>33</td><td>Oregon</td><td>$66,000</td><td>$196,140</td><td>$262,140</td><td>26.21%</td></tr>
+<tr><td>34</td><td>Montana</td><td>$67,500</td><td>$195,825</td><td>$263,325</td><td>26.33%</td></tr>
+<tr><td>35</td><td>Kansas</td><td>$68,500</td><td>$195,615</td><td>$264,115</td><td>26.41%</td></tr>
+<tr><td>36</td><td>Iowa</td><td>$69,400</td><td>$195,426</td><td>$264,826</td><td>26.48%</td></tr>
+<tr><td>37</td><td>Rhode Island</td><td>$70,000</td><td>$195,300</td><td>$265,300</td><td>26.53%</td></tr>
+<tr><td>38</td><td>Pennsylvania</td><td>$74,900</td><td>$194,271</td><td>$269,171</td><td>26.92%</td></tr>
+<tr><td>39</td><td>Connecticut</td><td>$75,000</td><td>$194,250</td><td>$269,250</td><td>26.92%</td></tr>
+<tr><td>39</td><td>New Hampshire</td><td>$75,000</td><td>$194,250</td><td>$269,250</td><td>26.92%</td></tr>
+<tr><td>41</td><td>Wisconsin</td><td>$79,000</td><td>$193,410</td><td>$272,410</td><td>27.24%</td></tr>
+<tr><td>42</td><td>Massachusetts</td><td>$80,000</td><td>$193,200</td><td>$273,200</td><td>27.32%</td></tr>
+<tr><td>43</td><td>District of Columbia</td><td>$82,500</td><td>$192,675</td><td>$275,175</td><td>27.52%</td></tr>
+<tr><td>43</td><td>Maryland</td><td>$82,500</td><td>$192,675</td><td>$275,175</td><td>27.52%</td></tr>
+<tr><td>45</td><td>Alaska</td><td>$83,962</td><td>$192,368</td><td>$276,330</td><td>27.63%</td></tr>
+<tr><td>46</td><td>Vermont</td><td>$84,525</td><td>$192,250</td><td>$276,775</td><td>27.68%</td></tr>
+<tr><td>47</td><td>Delaware</td><td>$87,000</td><td>$191,730</td><td>$278,730</td><td>27.87%</td></tr>
+<tr><td>48</td><td>California</td><td>$88,400</td><td>$191,436</td><td>$279,836</td><td>27.98%</td></tr>
+<tr><td>49</td><td>New Jersey</td><td>$90,000</td><td>$191,100</td><td>$281,100</td><td>28.11%</td></tr>
+<tr><td>50</td><td>Illinois</td><td>$95,000</td><td>$190,050</td><td>$285,050</td><td>28.51%</td></tr>
+<tr><td>51</td><td>Minnesota</td><td>$98,000</td><td>$189,420</td><td>$287,420</td><td>28.74%</td></tr>
+</tbody></table></div>
+<p class="note">Ties share a rank. Corporate income tax only: Ohio, Texas, Washington and Nevada levy gross receipts or margin taxes instead, and other states have franchise or minimum taxes — none of which are included. Use the calculator above for a different income.</p>
 <h2>2026 top state corporate income tax rates</h2>
 <div class="scroll"><table><thead><tr><th>State</th><th>Top rate</th><th>Note</th></tr></thead><tbody>
 <tr><td>Alabama</td><td>6.50%</td><td></td></tr>
@@ -99,7 +158,7 @@
 <p class="note">Source: Tax Foundation, State Corporate Income Tax Rates and Brackets, 2026. Statutory rates only.</p>
 <p class="note"><em>Estimate only — not tax, legal or accounting advice. Covers corporate income tax only: no gross receipts, franchise or margin taxes, minimum taxes, credits, net operating losses, apportionment, local taxes or pass-through entities. Verify with each state before filing.</em></p>
 <p class="note">Open data: every rate and bracket above is also published as a JSON dataset with a tested, MIT-licensed JavaScript calculator — <a href="https://github.com/LedgerCurve/state-corporate-tax">state-corporate-tax on GitHub</a>.</p>
-<p class="note">Last updated: 4 December 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 6 December 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
 <footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
 <script>
