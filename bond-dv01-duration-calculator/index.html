@@ -13,18 +13,20 @@
 <meta property="og:url" content="https://ledgercurve.github.io/bond-dv01-duration-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bond DV01, Duration & Convexity Calculator","url":"https://ledgercurve.github.io/bond-dv01-duration-calculator/","dateModified":"2026-11-30","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for a fixed-coupon bond's price, Macaulay and modified duration, DV01 and convexity from its yield."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bond DV01, Duration & Convexity Calculator","url":"https://ledgercurve.github.io/bond-dv01-duration-calculator/","dateModified":"2026-12-09","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for a fixed-coupon bond's price, Macaulay and modified duration, DV01 and convexity from its yield."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is DV01?","acceptedAnswer":{"@type":"Answer","text":"DV01 (dollar value of one basis point, also called PV01) is how much a bond's price changes when its yield moves by 0.01%. It is approximately modified duration × price × 0.0001."}},
 {"@type":"Question","name":"How do you calculate DV01?","acceptedAnswer":{"@type":"Answer","text":"DV01 per 100 face = modified duration × price × 0.0001. Example: a 10-year 4.5% semi-annual bond yielding 4.25% has price 102.0195 and modified duration 8.0130, so DV01 = 8.0130 × 102.0195 × 0.0001 ≈ 0.0817 per 100, or about 8,175 per basis point on 10,000,000 face. Repricing the bond 1bp up and 1bp down gives the same answer."}},
 {"@type":"Question","name":"How do you use DV01 to hedge?","acceptedAnswer":{"@type":"Answer","text":"Hedge face amount = position DV01 ÷ hedge instrument DV01 per 100 × 100. To DV01-hedge 10,000,000 of the 10-year bond (DV01 ≈ 8,175) with a 2-year bond whose DV01 is about 0.0190 per 100, you need roughly 42.9 million face of the 2-year."}},
 {"@type":"Question","name":"What is the difference between Macaulay and modified duration?","acceptedAnswer":{"@type":"Answer","text":"Macaulay duration is the present-value-weighted average time to the bond's cash flows, in years. Modified duration = Macaulay duration ÷ (1 + yield per period) and measures the percentage price change for a 1% change in yield."}},
+{"@type":"Question","name":"What is the DV01 of an interest rate swap?","acceptedAnswer":{"@type":"Answer","text":"For a vanilla swap, the fixed-leg PV01 is notional × annuity × 0.0001, where the annuity is the sum of year fraction × discount factor for each fixed payment. With a flat 4% annual curve, a 10-year annual-pay swap has an annuity of 8.1109, so its PV01 on 10,000,000 notional is about 8,111 per basis point. For a swap at or near the market rate this is close to the DV01 for a parallel 1bp shift in the curve."}},
 {"@type":"Question","name":"Why does convexity matter?","acceptedAnswer":{"@type":"Answer","text":"Duration is a straight-line approximation. Convexity measures the curvature of the price–yield relationship, so price change ≈ −modified duration × Δy + ½ × convexity × Δy²."}}]}</script>
 </head>
 <body>
 <header><a href="/">Ledger &amp; Curve</a><nav><a href="/uk-take-home-pay-calculator/">UK take-home pay</a><a href="/ifta-calculator/">IFTA</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a><a href="/state-corporate-tax-calculator/">State corporate tax</a><a href="/bond-dv01-duration-calculator/">Bond DV01</a><a href="/about/">About</a></nav></header>
 <main>
 <h1>Bond DV01, Duration &amp; Convexity Calculator</h1>
+<p><strong>DV01 in one line:</strong> DV01 is the change in a bond's price for a one-basis-point (0.01%) change in its yield, calculated as modified duration × price × 0.0001. A 10-year 4.5% semi-annual bond yielding 4.25% has a DV01 of about 0.0817 per 100 face, or roughly 8,175 per basis point on 10 million.</p>
 <p class="lead">Enter a fixed-coupon bond's annual coupon, yield to maturity and years to maturity. The calculator gives the clean price per 100, Macaulay duration, modified duration, DV01 (per 100 and for your position) and convexity — with the formulas below. Assumes settlement on a coupon date. Free, nothing is stored.</p>
 <div class="card">
 <label for="c">Annual coupon (%)</label><input id="c" type="number" step="0.01" value="4.5">
@@ -66,6 +68,13 @@
 <p>To offset the rate risk of one bond with another, match DV01s: hedge face = position DV01 ÷ hedge DV01 per 100 × 100. Hedging 10,000,000 of the 10-year bond (DV01 ≈ 8,175) with the 2-year bond above (DV01 ≈ 0.0190 per 100) needs about <strong>42.9 million</strong> face of the 2-year. The hedge is DV01-neutral for parallel moves only — if the curve steepens or flattens, the two legs move by different amounts.</p>
 <h3>Large moves: duration vs convexity</h3>
 <p>DV01 is a one-basis-point measure. For a 50bp rise in yield on the 10-year bond, duration alone predicts a price change of −4.087; adding convexity (76.66) gives −3.990, almost exactly the true change of −3.991. For a 50bp fall, duration predicts +4.087 while the true change is +4.187. That asymmetry is convexity.</p>
+<h3>DV01 of an interest rate swap</h3>
+<p>The same idea applies to a vanilla fixed-vs-floating interest rate swap. The value of a 1bp change in the fixed rate (the fixed-leg PV01) is <strong>notional × annuity × 0.0001</strong>, where the annuity is the sum of year fraction × discount factor over the fixed payments.</p>
+<ul>
+<li>Flat 4% annual curve, 10-year swap with annual fixed payments: annuity = (1 − 1.04<sup>−10</sup>) ÷ 0.04 = <strong>8.1109</strong>.</li>
+<li>PV01 on 10,000,000 notional = 10,000,000 × 8.1109 × 0.0001 ≈ <strong>8,111 per basis point</strong>.</li>
+<li>For a swap at or near the market rate this is close to its DV01 for a parallel 1bp shift in the curve. Receiving fixed gains roughly this amount when rates fall 1bp; paying fixed loses it.</li>
+</ul>
 <h3>DV01 vs PV01 vs duration</h3>
 <ul>
 <li><strong>DV01 / PV01 / BPV</strong> — price change in money for a 1bp yield move (here per 100 face, or for a position).</li>
@@ -74,13 +83,16 @@
 </ul>
 <h2>FAQ</h2>
 <h3>What is DV01?</h3><p>DV01 (dollar value of one basis point, also called PV01) is how much a bond's price changes when its yield moves by 0.01%. It is approximately modified duration × price × 0.0001.</p>
+<h3>How do you calculate DV01?</h3><p>DV01 per 100 face = modified duration × price × 0.0001. Example: a 10-year 4.5% semi-annual bond yielding 4.25% has price 102.0195 and modified duration 8.0130, so DV01 = 8.0130 × 102.0195 × 0.0001 ≈ 0.0817 per 100, or about 8,175 per basis point on 10,000,000 face. Repricing the bond 1bp up and 1bp down gives the same answer.</p>
+<h3>How do you use DV01 to hedge?</h3><p>Hedge face amount = position DV01 ÷ hedge instrument DV01 per 100 × 100. To DV01-hedge 10,000,000 of the 10-year bond (DV01 ≈ 8,175) with a 2-year bond whose DV01 is about 0.0190 per 100, you need roughly 42.9 million face of the 2-year.</p>
 <h3>What is the difference between Macaulay and modified duration?</h3><p>Macaulay duration is the present-value-weighted average time to the bond's cash flows, in years. Modified duration = Macaulay duration ÷ (1 + yield per period) and measures the percentage price change for a 1% change in yield.</p>
+<h3>What is the DV01 of an interest rate swap?</h3><p>For a vanilla swap, the fixed-leg PV01 is notional × annuity × 0.0001, where the annuity is the sum of year fraction × discount factor for each fixed payment. With a flat 4% annual curve, a 10-year annual-pay swap has an annuity of 8.1109, so its PV01 on 10,000,000 notional is about 8,111 per basis point. For a swap at or near the market rate this is close to the DV01 for a parallel 1bp shift in the curve.</p>
 <h3>Why does convexity matter?</h3><p>Duration is a straight-line approximation. Convexity measures the curvature of the price–yield relationship, so price change ≈ −modified duration × Δy + ½ × convexity × Δy².</p>
 <p class="note"><em>Educational tool only — not investment advice. Simplified: settlement on a coupon date, no accrued interest or day-count conventions, flat yield.</em></p>
 <p><strong>Open source:</strong> the same formulas are available as a tested, MIT-licensed JavaScript library — <a href="https://github.com/LedgerCurve/bond-math">bond-math on GitHub</a>.</p>
-<p class="note">Last updated: 30 November 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 9 December 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
-<footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
+<footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated December 2026.</footer>
 <script>
 function calc(){const c=+document.getElementById('c').value/100,y=+document.getElementById('y').value/100,n=+document.getElementById('n').value,f=+document.getElementById('f').value,P=+document.getElementById('p').value||0;
 const N=Math.round(n*f),r=y/f;let pr=0,mac=0,cx=0;for(let t=1;t<=N;t++){const cf=100*c/f+(t===N?100:0),pv=cf/Math.pow(1+r,t);pr+=pv;mac+=t/f*pv;cx+=t*(t+1)*pv}
