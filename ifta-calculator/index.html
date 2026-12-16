@@ -13,12 +13,13 @@
 <meta property="og:url" content="https://ledgercurve.github.io/ifta-calculator/">
 <meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IFTA Fuel Tax Calculator 2026","url":"https://ledgercurve.github.io/ifta-calculator/","dateModified":"2026-12-03","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that estimates IFTA fuel tax due or credit by US state from miles driven and gallons purchased, using 4Q 2026 diesel rates."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IFTA Fuel Tax Calculator 2026","url":"https://ledgercurve.github.io/ifta-calculator/","dateModified":"2026-12-16","publisher":{"@type":"Organization","name":"Ledger & Curve","url":"https://ledgercurve.github.io/"},"applicationCategory":"FinanceApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that estimates IFTA fuel tax due or credit by US state from miles driven and gallons purchased, using 4Q 2026 diesel rates."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How is IFTA fuel tax calculated?","acceptedAnswer":{"@type":"Answer","text":"Divide total miles in all jurisdictions by total gallons to get fleet MPG. For each state, taxable gallons = miles in that state ÷ MPG. Tax due = taxable gallons × the state's rate (plus any surcharge). Credit = gallons bought in that state × the state's rate. Net = tax due − credit."}},
 {"@type":"Question","name":"Does IFTA apply to my truck?","acceptedAnswer":{"@type":"Answer","text":"IFTA generally applies to vehicles used in two or more member jurisdictions that have two axles and a gross vehicle weight over 26,000 lb, three or more axles, or are used in a combination over 26,000 lb."}},
 {"@type":"Question","name":"When are IFTA returns due?","acceptedAnswer":{"@type":"Answer","text":"Quarterly, by the last day of the month after each quarter ends: 30 April, 31 July, 31 October and 31 January."}},
-{"@type":"Question","name":"Which states charge an IFTA surcharge?","acceptedAnswer":{"@type":"Answer","text":"In the 4Q 2026 matrix used here, Kentucky and Virginia charge a surcharge on top of the diesel rate. The surcharge is charged on taxable gallons but is not credited for fuel bought in that state."}}]}</script>
+{"@type":"Question","name":"Which states charge an IFTA surcharge?","acceptedAnswer":{"@type":"Answer","text":"In the 4Q 2026 matrix used here, Kentucky and Virginia charge a surcharge on top of the diesel rate. The surcharge is charged on taxable gallons but is not credited for fuel bought in that state."}},
+{"@type":"Question","name":"Are there IFTA fuel tax holidays in 4Q 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes. Ohio cut diesel and gasoline tax to $0.0001 per gallon from 4 October 2026 to 2 January 2027, shown as a split rate in the 4Q 2026 IFTA matrix. Georgia suspended its motor fuel excise tax from 29 September to 5 November 2026; its guidance is to include suspension-period miles in Total Miles but exclude them from Total Taxable Miles. North Carolina set its motor fuel excise tax to zero from 10 October to 30 November 2026. Indiana's holiday covers gasoline and gasohol only, not diesel."}}]}</script>
 </head>
 <body>
 <header><a href="/">Ledger &amp; Curve</a><nav><a href="/uk-take-home-pay-calculator/">UK take-home pay</a><a href="/ifta-calculator/">IFTA</a><a href="/uk-side-hustle-tax-calculator/">UK side hustle tax</a><a href="/state-corporate-tax-calculator/">State corporate tax</a><a href="/bond-dv01-duration-calculator/">Bond DV01</a><a href="/about/">About</a></nav></header>
@@ -35,6 +36,17 @@
 
 <div class="cta">Need to check <strong>weight-distance tax</strong> (Kentucky, New Mexico, New York, Oregon), <strong>state income-tax nexus</strong> and your <strong>UCR fee</strong> too? The <a href="https://ledgercurve.gumroad.com/l/multistate-trucking-tax-selfcheck">IFTA Fuel Tax Calculator Spreadsheet 2026</a> does all four in one Excel / Google Sheets workbook. Just need clean records? Get the <a href="https://ledgercurve.gumroad.com/l/free-ifta-mileage-fuel-log-template">free IFTA mileage &amp; fuel log template</a>.</div>
 
+<h2 id="4q-2026-fuel-tax-holidays">4Q 2026 fuel tax holidays: check before you file</h2>
+<p>Several states suspended or cut fuel tax during the fourth quarter of 2026. The calculator above applies one diesel rate per state for the whole quarter, so if you ran or fuelled in these states, adjust as described and check the official notices before filing your 4Q 2026 return (due 31 January 2027):</p>
+<ul>
+<li><strong>Ohio</strong> — gasoline and diesel tax cut to $0.0001 per gallon from 12:01 a.m. on 4 October 2026 to 11:59 p.m. on 2 January 2027. The 4Q 2026 IFTA matrix shows a split rate for Ohio: $0.4700 diesel for 1–3 October and $0.0001 from 4 October. Report Ohio miles and gallons separately for each rate period; the single $0.47 used above overstates Ohio tax and credit for most of the quarter.</li>
+<li><strong>Georgia</strong> — motor fuel excise tax suspended from 29 September to 11:59 p.m. on 5 November 2026. Georgia's IFTA filing guidance: include suspension-period Georgia miles in Total Miles but exclude them from Total Taxable Miles, and include tax-free Georgia gallons in Total Gallons but exclude them from Tax-Paid Gallons. The matrix diesel rate ($0.3730) applies to the rest of the quarter.</li>
+<li><strong>North Carolina</strong> — motor fuel excise tax set to zero from 10 October to 30 November 2026 under Session Law 2026-62. Returns and mileage reporting are still required. The 4Q 2026 matrix still lists $0.4100 diesel and NCDOR said further administrative guidance would follow, so follow NCDOR's latest notice for the suspension period.</li>
+<li><strong>Indiana</strong> — the gas tax holiday (extended to 4 December 2026) covers gasoline and gasohol only. The diesel rate stays $0.6300, so it does not change this diesel calculator.</li>
+</ul>
+<p>Sources: <a href="https://www.iftach.org/important-notices.php" rel="noopener">IFTA, Inc. important notices</a> and the <a href="https://www.iftach.org/taxmatrix4/Taxmatrix.php" rel="noopener">IFTA tax rate matrix</a>.</p>
+<h2 id="1q-2027-rate-changes">1Q 2027 IFTA rate changes announced so far</h2>
+<p>The IFTA 1st quarter 2027 matrix is provisional — IFTA says it is not final until 2 March 2027. As of its 10 December 2026 update, Minnesota diesel rises from $0.3260 to $0.3280 and West Virginia diesel from $0.3570 to $0.3720. Michigan's Treasury has announced that its motor fuel tax rises from 52.4¢ to 54.2¢ per gallon on 1 January 2027. Ohio's holiday runs to 2 January 2027, so Ohio also has split rates in 1Q 2027. Keep using the 4Q 2026 rates on this page for the return due 31 January 2027.</p>
 <h2>How IFTA fuel tax is calculated</h2>
 <ol>
 <li><strong>Fleet MPG</strong> = total miles in all jurisdictions ÷ total gallons bought.</li>
@@ -68,6 +80,8 @@
 <p>Oregon has historically charged a weight-mile tax instead of a diesel fuel tax, so its IFTA rate shows as 0 here. Oregon weight-mile tax is filed separately.</p>
 <h3>Does this cover Canadian provinces?</h3>
 <p>No — this free version covers the 48 contiguous US states only.</p>
+<h3>Are there IFTA fuel tax holidays in 4Q 2026?</h3>
+<p>Yes. Ohio cut diesel and gasoline tax to $0.0001 per gallon from 4 October 2026 to 2 January 2027 (split rate in the matrix), Georgia suspended its fuel tax from 29 September to 5 November 2026, and North Carolina set its motor fuel excise tax to zero from 10 October to 30 November 2026. <a href="#4q-2026-fuel-tax-holidays">See how to report them</a>.</p>
 
 <h2>4Q 2026 IFTA diesel rates used</h2>
 <div class="scroll"><table><thead><tr><th>State</th><th>Rate ($/gal)</th></tr></thead><tbody>
@@ -123,7 +137,7 @@
 <p class="note">Source: IFTA, Inc. 4Q 2026 tax rate matrix (posted November 2026; not final until 4 December 2026). Ohio's matrix shows a rate change from 4 October 2026 — check the matrix if you drove in Ohio. Rates change every quarter; verify at iftach.org before filing.</p>
 
 <p class="note"><em>This calculator gives an estimate for planning only. It is not tax, legal or accounting advice and does not file a return. Check your figures with your base jurisdiction and the official IFTA rate matrix before filing.</em></p>
-<p class="note">Last updated: 3 December 2026 · <a href="/about/">Sources and methodology</a></p>
+<p class="note">Last updated: 16 December 2026 · <a href="/about/">Sources and methodology</a></p>
 </main>
 <footer>Ledger &amp; Curve — free calculators and spreadsheet tools. Updated November 2026.</footer>
 <script>
